@@ -1,35 +1,106 @@
-# SmartCampusAI
+# SmartCampusAI 🎓
 
-SmartCampusAI is an ASP.NET Core MVC campus portal prototype that brings student services and campus administration into one interface. The project includes student dashboard pages for courses, attendance, timetable, assignments, results and fees, along with admin pages for users, courses, FAQs and analytics. A campus question and answer assistant is included as a separate feature.
+An AI-powered campus web application built using ASP.NET Core MVC and C#.
 
-## Run locally
+## 📌 Overview
 
-Requires the .NET 10 SDK.
+SmartCampusAI is a web application designed to provide a centralized campus experience with student and administrator access, along with an integrated AI-powered chatbot.
+
+The project demonstrates web application development using the .NET ecosystem, MVC architecture, and AI API integration.
+
+## ✨ Features
+
+- **Student Login:** Dedicated student access to the application.
+- **Admin Login:** Separate administrator access.
+- **AI Chatbot:** Integrated conversational assistant powered by OpenRouter.
+- **Responsive Interface:** Built using Bootstrap 5.
+- **MVC Architecture:** Organized using the Model-View-Controller pattern.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Language | C# |
+| Framework | ASP.NET Core MVC |
+| Platform | .NET 10 |
+| Frontend | HTML, CSS, Bootstrap 5 |
+| AI Integration | OpenRouter API |
+| Development Tools | Visual Studio Code, Git, GitHub |
+
+## 📂 Project Structure
+
+```text
+SmartCampusAI/
+│
+├── Controllers/
+├── Models/
+├── Services/
+├── Views/
+├── wwwroot/
+├── Program.cs
+├── appsettings.json
+├── appsettings.Development.json
+└── README.md
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- .NET 10 SDK
+- Visual Studio Code
+- An OpenRouter API key, if required by your chatbot configuration
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Sanaghoshchowdhury/SmartCampusAI.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd SmartCampusAI
+```
+
+3. Restore dependencies:
 
 ```bash
 dotnet restore
+```
+
+4. Run the application:
+
+```bash
 dotnet run
 ```
 
-Open the local URL printed by `dotnet run` (the included HTTP launch profile uses `http://localhost:5062`). The landing page opens first. Select **Enter the portal** to reach the student/admin login screen.
+5. Open the local URL displayed in your terminal.
 
-## Demo accounts
+### Configuration
 
-These accounts are hard-coded for the classroom prototype; do not use them for a real deployment.
+If your chatbot requires an OpenRouter API key, configure it locally using the configuration method expected by the application.
 
-| Role | Username / email | Password |
-| --- | --- | --- |
-| Student | `student@college.com` | `1234` |
-| Admin | `admin` | `admin123` |
+**Important:** Never upload API keys, passwords, or other credentials to GitHub.
 
-## Project structure
+## 🔮 Future Improvements
 
-- `Controllers/` — MVC routes and sign-in flow
-- `Models/` — view and service data models
-- `Services/` — campus data and assistant services
-- `Views/` — Razor pages for the public site, student portal and admin portal
-- `wwwroot/` — styles, scripts and bundled Bootstrap/jQuery assets
+- Database integration for persistent data storage.
+- Improved authentication and authorization.
+- Enhanced chatbot capabilities.
+- Additional campus management features.
+- Automated testing and deployment.
 
-## Notes for the demo
+## 👩‍💻 Developer
 
-The current project is a UI and workflow prototype. Dashboard figures are sample presentation data, authentication uses classroom demo credentials, and persistent storage is not configured. Explain these as planned next steps if asked about production readiness.
+**Sana Ghosh Chowdhury**
+
+B.Tech Computer Science Engineering
+
+[GitHub Profile](https://github.com/Sanaghoshchowdhury)
+
+---
+
+*Built as a hands-on project to explore ASP.NET Core development and AI integration.*
