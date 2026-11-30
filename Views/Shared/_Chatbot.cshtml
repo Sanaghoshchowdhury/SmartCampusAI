@@ -1,0 +1,343 @@
+@{
+    var actionName = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    var title = ViewData["Title"]?.ToString() ?? string.Empty;
+    var isAdminAction = actionName.StartsWith("Admin", StringComparison.OrdinalIgnoreCase)
+        || actionName.StartsWith("Manage", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(actionName, "Analytics", StringComparison.OrdinalIgnoreCase);
+    var requestedScope = ViewData["ChatScope"]?.ToString();
+    var chatScope = string.Equals(requestedScope, "admin", StringComparison.OrdinalIgnoreCase)
+        || isAdminAction
+        || title.Contains("Admin", StringComparison.OrdinalIgnoreCase)
+        ? "admin"
+        : "student";
+}
+
+<!-- ===========================================
+     SmartCampus AI Chatbot
+============================================ -->
+
+<!-- Floating Button -->
+
+<div id="chatButton">
+
+    <i class="bi bi-stars"></i>
+
+</div>
+
+<!-- Chat Window -->
+
+<div id="chatWindow" data-chat-scope="@chatScope">
+
+    <!-- =======================================
+         Sidebar
+    ======================================== -->
+
+    <aside id="chatSidebar">
+
+        <div class="sidebar-header">
+
+            <div class="sidebar-logo">
+
+                <div class="sidebar-icon">
+
+                    🎓
+
+                </div>
+
+                <div>
+
+                    <h5>
+
+                        @(chatScope == "admin" ? "Campus Admin Assistant" : "SmartCampus AI")
+
+                    </h5>
+
+                    <small>
+
+                        Conversation History
+
+                    </small>
+
+                </div>
+
+            </div>
+
+            <button id="closeSidebar">
+
+                <i class="bi bi-x-lg"></i>
+
+            </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="sidebar-search">
+
+            <div class="search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    id="searchConversation"
+                    placeholder="Search conversations..." />
+
+            </div>
+
+        </div>
+
+        <!-- New Chat -->
+
+        <div class="sidebar-actions">
+
+            <button id="newChatBtn">
+
+                <i class="bi bi-plus-circle-fill"></i>
+
+                New Chat
+
+            </button>
+
+        </div>
+
+        <!-- History -->
+
+        <div id="conversationList">
+
+            <div class="history-title">
+
+                Today
+
+            </div>
+
+            <div class="history-item active">
+
+                <i class="bi bi-chat-left-text"></i>
+
+                Welcome Conversation
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =======================================
+          Overlay
+    ======================================== -->
+
+    <div id="sidebarOverlay"></div>
+
+    <!-- =======================================
+          Main Chat
+    ======================================== -->
+
+    <section id="chatMain">
+
+        <!-- Header -->
+
+        <header id="chatHeader">
+
+            <div class="left-header">
+
+                <button id="menuButton">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div class="bot-avatar">
+
+                    🎓
+
+                </div>
+
+                <div>
+
+                    <div class="chat-title">
+
+                        @(chatScope == "admin" ? "Campus Admin Assistant" : "SmartCampus AI")
+
+                    </div>
+
+                    <div class="chat-status">
+
+                        <span class="status-dot"></span>
+
+                        Online
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="right-header">
+
+                <button id="minimizeChat">
+
+                    <i class="bi bi-dash-lg"></i>
+
+                </button>
+
+                <button id="closeChat">
+
+                    <i class="bi bi-x-lg"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Body -->
+
+        <main id="chatBody">
+
+            <!-- Welcome Card -->
+
+            <div class="welcome-card">
+
+                <div class="welcome-icon">
+
+                    🎓
+
+                </div>
+
+                <h2>@(chatScope == "admin" ? "Welcome, campus team" : "Welcome to SmartCampus AI")</h2>
+
+                <p>@(chatScope == "admin"
+                    ? "Your admin assistant for users, courses, FAQs and campus analytics."
+                    : "Your student assistant for courses, attendance, assignments and campus services.")</p>
+
+            </div>
+
+            
+            <!-- Quick Suggestions -->
+
+            <section id="chatSuggestions">
+
+                @if (chatScope == "admin")
+                {
+                    <button class="suggestion-btn"><i class="bi bi-people"></i> Users</button>
+                    <button class="suggestion-btn"><i class="bi bi-book"></i> Courses</button>
+                    <button class="suggestion-btn"><i class="bi bi-question-circle"></i> FAQs</button>
+                    <button class="suggestion-btn"><i class="bi bi-bar-chart"></i> Analytics</button>
+                    <button class="suggestion-btn"><i class="bi bi-chat-dots"></i> Chat activity</button>
+                    <button class="suggestion-btn"><i class="bi bi-info-circle"></i> Help</button>
+                }
+                else
+                {
+
+                <button class="suggestion-btn">
+
+                    <i class="bi bi-book"></i>
+
+                    Courses
+
+                </button>
+
+                <button class="suggestion-btn">
+
+                    <i class="bi bi-calendar-week"></i>
+
+                    Timetable
+
+                </button>
+
+                <button class="suggestion-btn">
+
+                    <i class="bi bi-person-check"></i>
+
+                    Attendance
+
+                </button>
+
+                <button class="suggestion-btn">
+
+                    <i class="bi bi-mortarboard"></i>
+
+                    Placements
+
+                </button>
+
+                <button class="suggestion-btn">
+
+                    <i class="bi bi-credit-card"></i>
+
+                    Fees
+
+                </button>
+
+                <button class="suggestion-btn">
+
+                    <i class="bi bi-question-circle"></i>
+
+                    Help
+
+                </button>
+
+                }
+            </section>
+
+            <!-- Typing Indicator (Hidden Initially) -->
+
+            <div id="typingMessage" class="bot-message typing-message d-none">
+
+                <div class="message-avatar">
+
+                    🤖
+
+                </div>
+
+                <div class="message-content">
+
+                    <div class="bubble typing-bubble">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- =======================================
+                 Footer
+        ======================================== -->
+
+        <footer id="chatFooter">
+
+            <div class="input-container">
+
+                <textarea
+                    id="messageInput"
+                    rows="1"
+                    autocomplete="off"
+                    placeholder="Message SmartCampus AI..."></textarea>
+
+                <button id="sendBtn" type="button">
+
+                    <i class="bi bi-send-fill"></i>
+
+                </button>
+
+            </div>
+
+            <div class="footer-note">
+
+                SmartCampus AI may generate incorrect information.
+                Please verify important details.
+
+            </div>
+
+        </footer>
+
+    </section>
+
+</div>

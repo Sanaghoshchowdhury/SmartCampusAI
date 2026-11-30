@@ -1,0 +1,544 @@
+@{
+    ViewData["Title"] = "Admin Profile";
+    ViewData["ChatScope"] = "admin";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_AdminNavbar" />
+
+        <!-- Page Header -->
+
+        <div class="mb-4">
+
+            <h2 class="fw-bold mb-1">
+                Admin Profile
+            </h2>
+
+            <p class="text-muted">
+                Manage your administrator account information.
+            </p>
+
+        </div>
+
+        <!-- Profile Card -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-4">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-2 text-center">
+
+                        <div id="profileAvatar"
+                             class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto"
+                             style="width:110px;height:110px;font-size:42px;font-weight:bold;">
+
+                            A
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <h3 class="fw-bold mb-1" id="displayName">
+                            Administrator
+                        </h3>
+
+                        <p class="text-muted mb-2" id="displayRole">
+                            System Administrator
+                        </p>
+
+                        <p class="mb-1" id="displayEmail">
+                            admin@college.com
+                        </p>
+
+                        <span class="badge bg-primary">
+                            Employee ID : ADM001
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-3 text-end">
+
+                        <button class="btn btn-primary mb-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editProfileModal">
+
+                            Edit Profile
+
+                        </button>
+
+                        <br>
+
+                        <button class="btn btn-outline-secondary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#changePasswordModal">
+
+                            Change Password
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Info Cards -->
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-4">
+                            Personal Information
+                        </h5>
+
+                        <table class="table">
+
+                            <tr>
+                                <th>Full Name</th>
+                                <td id="infoName">Administrator</td>
+                            </tr>
+
+                            <tr>
+                                <th>Email</th>
+                                <td id="infoEmail">admin@college.com</td>
+                            </tr>
+
+                            <tr>
+                                <th>Phone</th>
+                                <td id="infoPhone">+91 9876543210</td>
+                            </tr>
+
+                            <tr>
+                                <th>Office</th>
+                                <td id="infoOffice">Main Block</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-4">
+                            Account Information
+                        </h5>
+
+                        <table class="table">
+
+                            <tr>
+                                <th>Role</th>
+                                <td id="infoRole">System Administrator</td>
+                            </tr>
+
+                            <tr>
+                                <th>Department</th>
+                                <td id="infoDepartment">Administration</td>
+                            </tr>
+
+                            <tr>
+                                <th>Joined</th>
+                                <td>01 Jan 2025</td>
+                            </tr>
+
+                            <tr>
+                                <th>Last Login</th>
+                                <td>Today</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Activity Summary -->
+
+<div class="mt-5">
+
+    <h4 class="fw-bold mb-4">
+
+        Activity Summary
+
+    </h4>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-people-fill text-primary fs-1"></i>
+
+                    <h3 class="fw-bold mt-3">150</h3>
+
+                    <p class="text-muted mb-0">
+
+                        Users Managed
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-book-fill text-success fs-1"></i>
+
+                    <h3 class="fw-bold mt-3">28</h3>
+
+                    <p class="text-muted mb-0">
+
+                        Courses
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-question-circle-fill text-warning fs-1"></i>
+
+                    <h3 class="fw-bold mt-3">45</h3>
+
+                    <p class="text-muted mb-0">
+
+                        FAQs
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-chat-dots-fill text-info fs-1"></i>
+
+                    <h3 class="fw-bold mt-3">620</h3>
+
+                    <p class="text-muted mb-0">
+
+                        Chatbot Queries
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Recent Activity -->
+
+<div class="card border-0 shadow-sm rounded-4 mt-5">
+
+    <div class="card-body">
+
+        <h4 class="fw-bold mb-4">
+
+            Recent Activity
+
+        </h4>
+
+        <ul class="list-group list-group-flush">
+
+            <li class="list-group-item">
+
+                ✅ Added a new course
+
+                <span class="text-muted float-end">
+
+                    Today
+
+                </span>
+
+            </li>
+
+            <li class="list-group-item">
+
+                ✅ Updated chatbot FAQs
+
+                <span class="text-muted float-end">
+
+                    Yesterday
+
+                </span>
+
+            </li>
+
+            <li class="list-group-item">
+
+                ✅ Deleted an inactive user
+
+                <span class="text-muted float-end">
+
+                    2 days ago
+
+                </span>
+
+            </li>
+
+            <li class="list-group-item">
+
+                ✅ Logged in successfully
+
+                <span class="text-muted float-end">
+
+                    Just now
+
+                </span>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Edit Profile</h5>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" id="editName" value="Administrator">
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="editEmail" value="admin@college.com">
+                </div>
+
+                <div class="mb-3">
+                    <label>Phone</label>
+                    <input type="text" class="form-control" id="editPhone" value="+91 9876543210">
+                </div>
+
+                <div class="mb-3">
+                    <label>Department</label>
+                    <input type="text" class="form-control" id="editDepartment" value="Administration">
+                </div>
+
+                <div class="mb-3">
+                    <label>Office</label>
+                    <input type="text" class="form-control" id="editOffice" value="Main Block">
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary" onclick="saveProfile()">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Change Password</h5>
+
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label>Current Password</label>
+
+                    <input type="password" id="currentPassword" class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>New Password</label>
+
+                    <input type="password" id="newPassword" class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Confirm Password</label>
+
+                    <input type="password" id="confirmPassword" class="form-control">
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary" onclick="changePassword()">
+
+                    Update Password
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+function saveProfile() {
+
+    const name = document.getElementById("editName").value;
+    const email = document.getElementById("editEmail").value;
+    const phone = document.getElementById("editPhone").value;
+    const department = document.getElementById("editDepartment").value;
+    const office = document.getElementById("editOffice").value;
+
+    document.getElementById("displayName").innerText = name;
+    document.getElementById("displayEmail").innerText = email;
+
+    document.getElementById("infoName").innerText = name;
+    document.getElementById("infoEmail").innerText = email;
+    document.getElementById("infoPhone").innerText = phone;
+    document.getElementById("infoDepartment").innerText = department;
+    document.getElementById("infoOffice").innerText = office;
+
+    bootstrap.Modal.getInstance(
+        document.getElementById("editProfileModal")
+    ).hide();
+
+    alert("Profile updated successfully!");
+
+}
+
+function changePassword() {
+
+    const current = document.getElementById("currentPassword").value;
+    const newPass = document.getElementById("newPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if(current==="" || newPass==="" || confirm===""){
+
+        alert("Please fill all fields.");
+
+        return;
+
+    }
+
+    if(newPass!==confirm){
+
+        alert("Passwords do not match.");
+
+        return;
+
+    }
+
+    bootstrap.Modal.getInstance(
+        document.getElementById("changePasswordModal")
+    ).hide();
+
+    alert("Password changed successfully!");
+
+    document.getElementById("currentPassword").value="";
+    document.getElementById("newPassword").value="";
+    document.getElementById("confirmPassword").value="";
+
+}
+
+</script>
+<partial name="_Chatbot" />

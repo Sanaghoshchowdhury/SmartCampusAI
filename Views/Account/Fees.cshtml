@@ -1,0 +1,535 @@
+@{
+    ViewData["Title"] = "Fees";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_StudentNavbar" />
+
+        <!-- Hero Banner -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+
+            <div class="card-body p-5 text-white"
+                 style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-8">
+
+                        <h1 class="fw-bold mb-3">
+                            Fee Management
+                        </h1>
+
+                        <p class="mb-0 fs-5 opacity-75">
+                            Track your semester fee payments, due amounts,
+                            payment history, and receipts from one place.
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-4 text-end d-none d-lg-block">
+
+                        <i class="bi bi-wallet2 display-1 opacity-50"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics Cards -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Total Fees
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            ₹75,000
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Paid Amount
+                        </small>
+
+                        <h3 class="fw-bold mt-2 text-success">
+                            ₹60,000
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Due Amount
+                        </small>
+
+                        <h3 class="fw-bold mt-2 text-danger">
+                            ₹15,000
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Payment Status
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Payment History -->
+
+<div class="card border-0 shadow-sm rounded-4">
+
+    <div class="card-header bg-white border-0 p-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <h4 class="fw-bold mb-1">
+                    Payment History
+                </h4>
+
+                <small class="text-muted">
+                    View all semester fee transactions
+                </small>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <input type="text"
+                       id="paymentSearch"
+                       class="form-control rounded-3"
+                       placeholder="Search by semester..." />
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle" id="paymentTable">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Receipt No.</th>
+                        <th>Semester</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>RCPT-1001</td>
+                        <td>Semester 1</td>
+                        <td>₹35,000</td>
+                        <td>10 Aug 2025</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Paid
+                            </span>
+                        </td>
+
+                        <td>
+
+    <button class="btn btn-outline-primary btn-sm printReceipt">
+
+        <i class="bi bi-printer"></i>
+
+        Print
+
+    </button>
+
+    <button class="btn btn-primary btn-sm downloadReceipt">
+
+        <i class="bi bi-download"></i>
+
+        Download
+
+    </button>
+
+</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>RCPT-1002</td>
+                        <td>Semester 2</td>
+                        <td>₹40,000</td>
+                        <td>15 Jan 2026</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Paid
+                            </span>
+                        </td>
+
+                        <td>
+
+    <button class="btn btn-outline-primary btn-sm printReceipt">
+
+        <i class="bi bi-printer"></i>
+
+        Print
+
+    </button>
+
+    <button class="btn btn-primary btn-sm downloadReceipt">
+
+        <i class="bi bi-download"></i>
+
+        Download
+
+    </button>
+
+</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>RCPT-1003</td>
+                        <td>Semester 3</td>
+                        <td>₹15,000</td>
+                        <td>Pending</td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-secondary btn-sm" disabled>
+
+                                Pending
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+<!-- Fee Analytics -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-4">
+                    Payment Progress
+                </h5>
+
+                <div class="mb-3 d-flex justify-content-between">
+
+                    <span>Total Paid</span>
+
+                    <span class="fw-bold">
+                        ₹60,000 / ₹75,000
+                    </span>
+
+                </div>
+
+                <div class="progress" style="height:12px;">
+
+                    <div class="progress-bar bg-success"
+                         style="width:80%;">
+
+                        80%
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <small class="text-muted">
+
+                        Outstanding Amount
+
+                    </small>
+
+                    <h4 class="fw-bold text-danger">
+
+                        ₹15,000
+
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-4">
+
+                    Quick Summary
+
+                </h5>
+
+                <p class="mb-3">
+
+                    <strong>Semester:</strong> 3
+
+                </p>
+
+                <p class="mb-3">
+
+                    <strong>Payments:</strong> 2 Completed
+
+                </p>
+
+                <p class="mb-3">
+
+                    <strong>Pending:</strong>
+
+                    <span class="badge bg-warning text-dark">
+
+                        1
+
+                    </span>
+
+                </p>
+
+                <p class="mb-0">
+
+                    <strong>Next Due:</strong>
+
+                    30 Aug 2026
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+</div>
+<div class="position-fixed bottom-0 end-0 p-3"
+     style="z-index:1080;">
+
+    <div id="feeToast"
+         class="toast text-bg-success border-0">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                Receipt downloaded successfully.
+
+            </div>
+
+            <button
+                class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<partial name="_Chatbot" />
+@section Scripts{
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // -------------------------
+    // Search Payments
+    // -------------------------
+
+    const search = document.getElementById("paymentSearch");
+
+    search.addEventListener("keyup", function () {
+
+        const value = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll("#paymentTable tbody tr");
+
+        rows.forEach(row => {
+
+            const text = row.innerText.toLowerCase();
+
+            row.style.display = text.includes(value) ? "" : "none";
+
+        });
+
+    });
+
+    // -------------------------
+    // Download Receipt
+    // -------------------------
+
+    document.querySelectorAll(".downloadReceipt").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const html = `
+                <html>
+                <head>
+                    <title>Fee Receipt</title>
+                </head>
+                <body style="font-family:Arial;padding:40px;">
+
+                    <h2>SmartCampusAI</h2>
+
+                    <hr>
+
+                    <p>This is a sample fee receipt.</p>
+
+                    <p>Downloaded successfully.</p>
+
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([html], { type: "text/html" });
+
+            const link = document.createElement("a");
+
+            link.href = URL.createObjectURL(blob);
+
+            link.download = "FeeReceipt.html";
+
+            link.click();
+
+        });
+
+    });
+
+});
+// ----------------------------
+// Print Receipt
+// ----------------------------
+
+document.querySelectorAll(".printReceipt").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        window.print();
+
+    });
+
+});
+
+// ----------------------------
+// Toast
+// ----------------------------
+
+document.querySelectorAll(".downloadReceipt").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const toastElement = document.getElementById("feeToast");
+
+        if (toastElement && typeof bootstrap !== "undefined") {
+
+            const toast = new bootstrap.Toast(toastElement);
+
+            toast.show();
+
+        }
+
+    });
+
+});
+
+</script>
+
+}

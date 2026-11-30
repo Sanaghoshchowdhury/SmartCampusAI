@@ -1,0 +1,366 @@
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb;min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_StudentNavbar" />
+
+        <!-- Hero Card -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-5">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-2 text-center">
+
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto"
+                             style="width:120px;height:120px;font-size:48px;font-weight:bold;">
+
+                            S
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-7">
+
+                        <h2 class="fw-bold mb-2">
+                            Sana Ghosh
+                        </h2>
+
+                        <p class="text-muted mb-2">
+                            B.Tech Computer Science Engineering
+                        </p>
+
+                        <span class="badge bg-success">
+                            Active Student
+                        </span>
+
+                    </div>
+
+                    <div class="col-lg-3 text-end">
+
+                        <button class="btn btn-primary rounded-pill px-4">
+
+                            <i class="bi bi-pencil-square me-2"></i>
+
+                            Edit Profile
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Information -->
+
+        <div class="row">
+
+            <!-- Personal -->
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-header bg-white border-0">
+
+                        <h5 class="fw-bold">
+
+                            <i class="bi bi-person-circle me-2 text-primary"></i>
+
+                            Personal Information
+
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table table-borderless">
+
+                            <tr>
+
+                                <th>Name</th>
+
+                                <td>Sana Ghosh</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Gender</th>
+
+                                <td>Female</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Date of Birth</th>
+
+                                <td>12 March 2005</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Blood Group</th>
+
+                                <td>O+</td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Academic -->
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-header bg-white border-0">
+
+                        <h5 class="fw-bold">
+
+                            <i class="bi bi-mortarboard-fill me-2 text-primary"></i>
+
+                            Academic Information
+
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <table class="table table-borderless">
+
+                            <tr>
+
+                                <th>Student ID</th>
+
+                                <td>SC2026001</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Course</th>
+
+                                <td>B.Tech CSE</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Semester</th>
+
+                                <td>5</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>Current CGPA</th>
+
+                                <td>8.92</td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Contact -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-header bg-white border-0">
+
+                <h5 class="fw-bold">
+
+                    <i class="bi bi-envelope-fill me-2 text-primary"></i>
+
+                    Contact Information
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Email
+
+                        </label>
+
+                        <input class="form-control"
+                               value="student@college.com"
+                               readonly />
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Phone
+
+                        </label>
+
+                        <input class="form-control"
+                               value="+91 9876543210"
+                               readonly />
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label class="form-label fw-semibold">
+
+                            Address
+
+                        </label>
+
+                        <textarea class="form-control" rows="3" readonly>New Delhi, India</textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Performance -->
+
+        <div class="row">
+
+            <div class="col-md-3 mb-4">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-muted">
+
+                            Attendance
+
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+
+                            92%
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-4">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-muted">
+
+                            Courses
+
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+
+                            12
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-4">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-muted">
+
+                            Credits
+
+                        </h6>
+
+                        <h2 class="fw-bold text-warning">
+
+                            98
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 mb-4">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body text-center">
+
+                        <h6 class="text-muted">
+
+                            Assignments
+
+                        </h6>
+
+                        <h2 class="fw-bold text-danger">
+
+                            4
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<partial name="_Chatbot" />

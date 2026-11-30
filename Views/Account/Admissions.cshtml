@@ -1,0 +1,645 @@
+@{
+    ViewData["Title"] = "Admissions";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_StudentNavbar" />
+
+        <!-- Hero Banner -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+
+            <div class="card-body p-5 text-white"
+                 style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-8">
+
+                        <h1 class="fw-bold mb-3">
+                            Admissions
+                        </h1>
+
+                        <p class="mb-0 fs-5 opacity-75">
+                            View your admission details, application status,
+                            enrolled program, and important admission information.
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-4 text-end d-none d-lg-block">
+
+                        <i class="bi bi-mortarboard-fill display-1 opacity-50"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics Cards -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Admission Status
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+
+                            <span class="badge bg-success">
+                                Confirmed
+                            </span>
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Program
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+                            B.Tech CSE
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Admission Year
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+                            2023
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Student ID
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+                            SCA10245
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+       <!-- Admission Details -->
+
+<div class="row g-4">
+
+    <!-- Student Information -->
+
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h4 class="fw-bold mb-0">
+                    Student Information
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-borderless">
+
+                    <tr>
+                        <th width="40%">Student Name</th>
+                        <td>Sana Ghosh Chowdhury</td>
+                    </tr>
+
+                    <tr>
+                        <th>Student ID</th>
+                        <td>SCA10245</td>
+                    </tr>
+
+                    <tr>
+                        <th>Email</th>
+                        <td>student@college.com</td>
+                    </tr>
+
+                    <tr>
+                        <th>Mobile</th>
+                        <td>+91 9876543210</td>
+                    </tr>
+
+                    <tr>
+                        <th>Admission Date</th>
+                        <td>15 July 2025</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Program Details -->
+
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h4 class="fw-bold mb-0">
+                    Program Details
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-borderless">
+
+                    <tr>
+                        <th width="40%">Course</th>
+                        <td>B.Tech Computer Science</td>
+                    </tr>
+
+                    <tr>
+                        <th>Duration</th>
+                        <td>4 Years</td>
+                    </tr>
+
+                    <tr>
+                        <th>Department</th>
+                        <td>Computer Science & Engineering</td>
+                    </tr>
+
+                    <tr>
+                        <th>Current Semester</th>
+                        <td>Semester 7</td>
+                    </tr>
+
+                    <tr>
+                        <th>Admission Status</th>
+                        <td>
+                            <span class="badge bg-success">
+                                Confirmed
+                            </span>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Submitted Documents -->
+
+<div class="col-lg-6">
+
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+        <div class="card-header bg-white border-0 pt-4 px-4">
+
+            <h4 class="fw-bold mb-3">
+                Submitted Documents
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <ul class="list-group list-group-flush" id="documentList">
+
+                <li class="list-group-item d-flex justify-content-between">
+
+                    <span>10th Marksheet</span>
+
+                    <span class="badge bg-success">
+                        Verified
+                    </span>
+
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between">
+
+                    <span>12th Marksheet</span>
+
+                    <span class="badge bg-success">
+                        Verified
+                    </span>
+
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between">
+
+                    <span>Aadhaar Card</span>
+
+                    <span class="badge bg-success">
+                        Verified
+                    </span>
+
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between">
+
+                    <span>Passport Photo</span>
+
+                    <span class="badge bg-success">
+                        Verified
+                    </span>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+    <!-- Admission Timeline -->
+
+    <div class="col-lg-6">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h4 class="fw-bold mb-0">
+                    Admission Timeline
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <ul class="list-group list-group-flush">
+
+                    <li class="list-group-item">
+                        ✅ Application Submitted
+                    </li>
+
+                    <li class="list-group-item">
+                        ✅ Documents Verified
+                    </li>
+
+                    <li class="list-group-item">
+                        ✅ Admission Approved
+                    </li>
+
+                    <li class="list-group-item">
+                        ✅ Fee Payment Completed
+                    </li>
+
+                    <li class="list-group-item">
+                        ✅ Student ID Generated
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Admission Office -->
+
+<div class="col-12">
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-header bg-white border-0 pt-4 px-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                <h4 class="fw-bold mb-0">
+                    Admission Office
+                </h4>
+
+                <div>
+
+                    <button class="btn btn-outline-primary me-2"
+                            id="printAdmission">
+
+                        <i class="bi bi-printer"></i>
+
+                        Print
+
+                    </button>
+
+                    <button class="btn btn-primary"
+                            id="downloadAdmission">
+
+                        <i class="bi bi-download"></i>
+
+                        Download Letter
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <strong>Email</strong>
+
+                    <p class="text-muted">
+                        admissions@smartcampusai.edu
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <strong>Phone</strong>
+
+                    <p class="text-muted">
+                        +91 1800-123-456
+                    </p>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <strong>Office Hours</strong>
+
+                    <p class="text-muted">
+                        Mon – Fri (9:00 AM – 5:00 PM)
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080;">
+
+    <div id="admissionToast"
+         class="toast text-bg-success border-0">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                Admission letter downloaded successfully.
+
+            </div>
+
+            <button
+                class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<partial name="_Chatbot" />
+@section Scripts{
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("Admissions JavaScript Loaded");
+
+
+    // ===========================
+    // PRINT ADMISSION
+    // ===========================
+
+    const printBtn = document.getElementById("printAdmission");
+
+    if (printBtn) {
+
+        printBtn.addEventListener("click", function () {
+
+            window.print();
+
+        });
+
+    }
+
+    // ===========================
+    // DOWNLOAD LETTER
+    // ===========================
+
+    const downloadBtn = document.getElementById("downloadAdmission");
+
+    if (downloadBtn) {
+
+        downloadBtn.addEventListener("click", function () {
+
+            const html = `
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Admission Letter</title>
+
+<style>
+
+body{
+
+font-family:Arial,Helvetica,sans-serif;
+padding:40px;
+line-height:1.8;
+
+}
+
+h1{
+
+color:#2563eb;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+
+}
+
+td{
+
+padding:10px;
+border:1px solid #ddd;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>SmartCampusAI</h1>
+
+<h2>Admission Confirmation Letter</h2>
+
+<p>
+Congratulations!
+Your admission has been successfully confirmed.
+</p>
+
+<table>
+
+<tr>
+
+<td><strong>Student Name</strong></td>
+
+<td>Sana Ghosh Chowdhury</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Student ID</strong></td>
+
+<td>SCA10245</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Course</strong></td>
+
+<td>B.Tech Computer Science & Engineering</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Admission Status</strong></td>
+
+<td>Confirmed</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Academic Year</strong></td>
+
+<td>2023</td>
+
+</tr>
+
+</table>
+
+<p style="margin-top:40px;">
+
+This is a system generated admission letter.
+
+</p>
+
+</body>
+
+</html>
+`;
+
+            const blob = new Blob([html], { type: "text/html" });
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download = "AdmissionLetter.html";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            document.body.removeChild(link);
+
+            URL.revokeObjectURL(url);
+
+            // Toast
+
+            const toastElement = document.getElementById("admissionToast");
+
+            if (toastElement && typeof bootstrap !== "undefined") {
+
+                const toast = new bootstrap.Toast(toastElement);
+
+                toast.show();
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+}

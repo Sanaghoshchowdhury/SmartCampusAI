@@ -1,0 +1,599 @@
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_StudentNavbar" />
+
+        <!-- Hero Banner -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+
+            <div class="card-body p-5 text-white"
+                 style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-8">
+
+                        <h1 class="fw-bold mb-3">
+                            Student Settings
+                        </h1>
+
+                        <p class="mb-0 fs-5 opacity-75">
+                            Manage your account preferences, security settings,
+                            notifications and personalization options.
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-4 text-end d-none d-lg-block">
+
+                        <i class="bi bi-gear-fill display-1 opacity-50"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Account Status
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+
+                            <span class="badge bg-success">
+
+                                Active
+
+                            </span>
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+
+                            Security
+
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+
+                            Enabled
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+
+                            Notifications
+
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+
+                            On
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+
+                            Theme
+
+                        </small>
+
+                        <h4 class="fw-bold mt-2">
+
+                            Light
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Profile -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-4">
+
+                            Profile Preferences
+
+                        </h5>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Display Name
+
+                            </label>
+
+                            <input id="displayName"
+                                   class="form-control"
+                                   value="Sana Ghosh Chowdhury">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Email
+
+                            </label>
+
+                            <input id="studentEmail"
+                                   class="form-control"
+                                   value="student@college.com">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Mobile
+
+                            </label>
+
+                            <input id="mobile"
+                                   class="form-control"
+                                   value="+91 9876543210">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Notifications -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-4">
+
+                            Notifications
+
+                        </h5>
+
+                        <div class="form-check form-switch mb-3">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="assignmentAlerts"
+                                   checked>
+
+                            <label class="form-check-label">
+
+                                Assignment Notifications
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="examAlerts"
+                                   checked>
+
+                            <label class="form-check-label">
+
+                                Exam Notifications
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-check form-switch">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="placementAlerts">
+
+                            <label class="form-check-label">
+
+                                Placement Notifications
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+                        <!-- Security -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h5 class="fw-bold mb-4">
+                            Security
+                        </h5>
+
+                        <button class="btn btn-outline-primary mb-3"
+                                data-bs-toggle="modal"
+                                data-bs-target="#changePasswordModal">
+
+                            Change Password
+
+                        </button>
+
+                        <button class="btn btn-outline-secondary"
+                                onclick="enable2FA()">
+
+                            Enable Two-Factor Authentication
+
+                        </button>
+
+                        <div class="mt-auto text-muted small pt-3">
+
+                            Last Password Change: Today
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Appearance -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h5 class="fw-bold mb-4">
+
+                            Appearance
+
+                        </h5>
+
+                        <label class="mb-2">
+
+                            Theme
+
+                        </label>
+
+                        <select id="theme"
+                                class="form-select"
+                                onchange="changeTheme()">
+
+                            <option selected>Light</option>
+                            <option>Dark</option>
+                            <option>System</option>
+
+                        </select>
+
+                        <div class="mt-auto text-muted small pt-3">
+
+                            Theme changes are previewed instantly.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="mt-4">
+
+            <button class="btn btn-primary"
+                    onclick="saveSettings()">
+
+                Save Settings
+
+            </button>
+
+            <button class="btn btn-outline-danger ms-2"
+                    onclick="resetSettings()">
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Change Password Modal -->
+
+<div class="modal fade"
+     id="changePasswordModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    Change Password
+
+                </h5>
+
+                <button class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Current Password
+
+                    </label>
+
+                    <input type="password"
+                           id="currentPassword"
+                           class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        New Password
+
+                    </label>
+
+                    <input type="password"
+                           id="newPassword"
+                           class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Confirm Password
+
+                    </label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           class="form-control">
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary"
+                        onclick="changePassword()">
+
+                    Update Password
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+@section Scripts{
+
+<script>
+
+function saveSettings() {
+
+    alert("Settings saved successfully.");
+
+}
+
+function resetSettings() {
+
+    // Profile
+
+    document.getElementById("displayName").value = "Sana Ghosh Chowdhury";
+    document.getElementById("studentEmail").value = "student@college.com";
+    document.getElementById("mobile").value = "+91 9876543210";
+
+    // Notifications
+
+    document.getElementById("assignmentAlerts").checked = true;
+    document.getElementById("examAlerts").checked = true;
+    document.getElementById("placementAlerts").checked = false;
+
+    // Theme
+
+    document.getElementById("theme").value = "Light";
+
+    alert("Settings reset successfully.");
+
+}
+
+function enable2FA() {
+
+    alert("Two-Factor Authentication Enabled Successfully.");
+
+}
+
+function changeTheme() {
+
+    const theme = document.getElementById("theme").value;
+
+    if (theme === "Dark") {
+
+        alert("Dark Mode Preview Enabled.");
+
+    }
+
+    else if (theme === "System") {
+
+        alert("System Theme Selected.");
+
+    }
+
+    else {
+
+        alert("Light Theme Selected.");
+
+    }
+
+}
+
+function changePassword() {
+
+    const currentPassword =
+        document.getElementById("currentPassword").value;
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (
+        currentPassword === "" ||
+        newPassword === "" ||
+        confirmPassword === ""
+    ) {
+
+        alert("Please fill all fields.");
+
+        return;
+
+    }
+
+    if (newPassword.length < 6) {
+
+        alert("Password must be at least 6 characters.");
+
+        return;
+
+    }
+
+    if (newPassword !== confirmPassword) {
+
+        alert("Passwords do not match.");
+
+        return;
+
+    }
+
+    const modal =
+        bootstrap.Modal.getInstance(
+            document.getElementById("changePasswordModal")
+        );
+
+    if (modal) {
+
+        modal.hide();
+
+    }
+
+    document.getElementById("currentPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+
+    alert("Password changed successfully.");
+
+}
+
+</script>
+
+}
+<partial name="_Chatbot" />

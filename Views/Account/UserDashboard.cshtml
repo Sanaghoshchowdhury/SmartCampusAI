@@ -1,0 +1,447 @@
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <!-- Navbar -->
+        <partial name="_StudentNavbar" />
+
+        <!-- Welcome Banner -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-5">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-8">
+
+                        <h2 class="fw-bold mb-3">
+
+                            👋 Welcome Back, Sana
+
+                        </h2>
+
+                        <p class="text-muted fs-5 mb-0">
+
+                            Here's what's happening in your academic journey today.
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+                        <small class="text-muted">
+
+                            Today
+
+                        </small>
+
+                        <h3 id="currentDate" class="fw-bold mt-2"></h3>
+
+                        <button class="btn btn-primary rounded-pill px-4 mt-3">
+
+                            🔔 3 Notifications
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Statistics -->
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm rounded-4 border-start border-4 border-primary">
+
+            <div class="card-body">
+
+                <small class="text-muted text-uppercase">
+                    Courses
+                </small>
+
+                <h1 class="fw-bold">
+                    12
+                </h1>
+
+                <span class="text-success">
+                    12 Active This Semester
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm rounded-4 border-start border-4 border-success">
+
+            <div class="card-body">
+
+                <small class="text-muted text-uppercase">
+                    Attendance
+                </small>
+
+                <h1 class="fw-bold">
+                    92%
+                </h1>
+
+                <span class="text-success">
+                    Excellent
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm rounded-4 border-start border-4 border-warning">
+
+            <div class="card-body">
+
+                <small class="text-muted text-uppercase">
+                    CGPA
+                </small>
+
+                <h1 class="fw-bold">
+                    8.92
+                </h1>
+
+                <span class="text-warning">
+                    Above Average
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm rounded-4 border-start border-4 border-danger">
+
+            <div class="card-body">
+
+                <small class="text-muted text-uppercase">
+                    Assignments
+                </small>
+
+                <h1 class="fw-bold">
+                    4
+                </h1>
+
+                <span class="text-danger">
+                    Pending This Week
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Quick Actions -->
+
+<h3 class="fw-bold mb-4">
+
+    Quick Actions
+
+</h3>
+
+<div class="row g-4 mb-5">
+
+    <!-- My Courses -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Courses"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-book-fill display-4 text-primary"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        My Courses
+                    </h5>
+
+                    <p class="text-muted">
+                        View enrolled courses.
+                    </p>
+
+                    <span class="btn btn-outline-primary btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Attendance -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Attendance"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-clipboard-check-fill display-4 text-success"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        Attendance
+                    </h5>
+
+                    <p class="text-muted">
+                        Check attendance records.
+                    </p>
+
+                    <span class="btn btn-outline-success btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Results -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Results"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-award-fill display-4 text-warning"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        Results
+                    </h5>
+
+                    <p class="text-muted">
+                        View SGPA & CGPA.
+                    </p>
+
+                    <span class="btn btn-outline-warning btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Assignments -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Assignments"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-pencil-square display-4 text-danger"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        Assignments
+                    </h5>
+
+                    <p class="text-muted">
+                        View pending work.
+                    </p>
+
+                    <span class="btn btn-outline-danger btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row g-4 mb-5">
+
+    <!-- Timetable -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Timetable"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-calendar3 display-4 text-primary"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        Timetable
+                    </h5>
+
+                    <p class="text-muted">
+                        Weekly class schedule.
+                    </p>
+
+                    <span class="btn btn-outline-primary btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Fees -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Fees"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-credit-card-fill display-4 text-success"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        Fees
+                    </h5>
+
+                    <p class="text-muted">
+                        Fee payment summary.
+                    </p>
+
+                    <span class="btn btn-outline-success btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Profile -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Profile"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-person-circle display-4 text-warning"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        Profile
+                    </h5>
+
+                    <p class="text-muted">
+                        Update your profile.
+                    </p>
+
+                    <span class="btn btn-outline-warning btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Settings -->
+
+    <div class="col-md-3">
+
+        <a asp-controller="Account"
+           asp-action="Settings"
+           class="text-decoration-none">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body text-center py-4">
+
+                    <i class="bi bi-gear-fill display-4 text-secondary"></i>
+
+                    <h5 class="mt-3 text-dark">
+                        Settings
+                    </h5>
+
+                    <p class="text-muted">
+                        Personal preferences.
+                    </p>
+
+                    <span class="btn btn-outline-secondary btn-sm">
+                        Open →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+<partial name="_Chatbot" />

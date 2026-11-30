@@ -1,0 +1,415 @@
+@{
+    ViewData["Title"] = "Admin Settings";
+    ViewData["ChatScope"] = "admin";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_AdminNavbar" />
+
+        <!-- Header -->
+
+        <div class="mb-4">
+
+            <h2 class="fw-bold">
+                Settings
+            </h2>
+
+            <p class="text-muted">
+                Configure your administrator preferences.
+            </p>
+
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+
+            <!-- General -->
+
+            <div class="col-lg-6">
+
+               <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-4">
+
+                            General
+
+                        </h5>
+
+                        <div class="mb-3">
+
+                            <label>College Name</label>
+
+                            <input
+                                id="collegeName"
+                                class="form-control"
+                                value="SmartCampusAI University">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Language</label>
+
+                            <select
+                                id="language"
+                                class="form-select">
+
+                                <option>English</option>
+                                <option>Hindi</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Time Zone</label>
+
+                            <select
+                                id="timezone"
+                                class="form-select">
+
+                                <option>Asia/Kolkata</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Notifications -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-4">
+
+                            Notifications
+
+                        </h5>
+
+                        <div class="form-check form-switch mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="emailNotification"
+                                checked>
+
+                            <label class="form-check-label">
+
+                                Email Notifications
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="systemNotification"
+                                checked>
+
+                            <label class="form-check-label">
+
+                                System Alerts
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-check form-switch">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="loginAlerts">
+
+                            <label class="form-check-label">
+
+                                Login Alerts
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Security -->
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+    <div class="card-body d-flex flex-column">
+
+        <h5 class="fw-bold mb-4">
+            Security
+        </h5>
+
+        <button
+            class="btn btn-outline-primary mb-3"
+            data-bs-toggle="modal"
+            data-bs-target="#changePasswordModal">
+
+            Change Password
+
+        </button>
+
+        <button
+            class="btn btn-outline-secondary"
+            onclick="enable2FA()">
+
+            Enable Two-Factor Authentication
+
+        </button>
+
+        <div class="mt-auto text-muted small pt-3">
+
+            Last Password Change: Today
+
+        </div>
+
+    </div>
+
+</div>
+            <!-- Appearance -->
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+    <div class="card-body d-flex flex-column">
+
+        <h5 class="fw-bold mb-4">
+
+            Appearance
+
+        </h5>
+
+        <label class="mb-2">
+
+            Theme
+
+        </label>
+
+        <select
+            id="theme"
+            class="form-select"
+            onchange="changeTheme()">
+
+            <option>Light</option>
+            <option>Dark</option>
+            <option>System</option>
+
+        </select>
+
+        <div class="mt-auto text-muted small pt-3">
+
+            Theme changes are previewed instantly.
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- Buttons -->
+
+        <div class="mt-4">
+
+            <button
+                class="btn btn-primary"
+                onclick="saveSettings()">
+
+                Save Settings
+
+            </button>
+
+            <button
+                class="btn btn-outline-danger ms-2"
+                onclick="resetSettings()">
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function saveSettings(){
+
+    alert("Settings saved successfully.");
+
+}
+
+function resetSettings(){
+
+    document.getElementById("collegeName").value="SmartCampusAI University";
+    document.getElementById("language").value="English";
+    document.getElementById("timezone").value="Asia/Kolkata";
+
+    document.getElementById("emailNotification").checked=true;
+    document.getElementById("systemNotification").checked=true;
+    document.getElementById("loginAlerts").checked=false;
+
+    document.getElementById("theme").value="Light";
+
+    alert("Settings reset successfully.");
+
+}
+function enable2FA(){
+
+    alert("Two-Factor Authentication enabled successfully.");
+
+}
+
+function changePassword(){
+
+    const newPass =
+        document.getElementById("newPassword").value;
+
+    const confirm =
+        document.getElementById("confirmPassword").value;
+
+    if(newPass==="" || confirm===""){
+
+        alert("Please fill all fields.");
+
+        return;
+
+    }
+
+    if(newPass!==confirm){
+
+        alert("Passwords do not match.");
+
+        return;
+
+    }
+
+    bootstrap.Modal.getInstance(
+        document.getElementById("changePasswordModal")
+    ).hide();
+
+    alert("Password updated successfully.");
+
+}
+
+function changeTheme(){
+
+    const theme =
+        document.getElementById("theme").value;
+
+    if(theme==="Dark"){
+
+        alert("Dark mode will be available in the next version.");
+
+    }
+
+}
+</script>
+<div class="modal fade"
+     id="changePasswordModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    Change Password
+
+                </h5>
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label>Current Password</label>
+
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>New Password</label>
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Confirm Password</label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        class="form-control">
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="changePassword()">
+
+                    Update Password
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<partial name="_Chatbot" />

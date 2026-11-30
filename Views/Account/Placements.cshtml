@@ -1,0 +1,743 @@
+@{
+    ViewData["Title"] = "Placements";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_StudentNavbar" />
+
+        <!-- Hero Banner -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+
+            <div class="card-body p-5 text-white"
+                 style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-8">
+
+                        <h1 class="fw-bold mb-3">
+                            Placements
+                        </h1>
+
+                        <p class="mb-0 fs-5 opacity-75">
+                            Explore placement opportunities, company drives,
+                            interview schedules, and job offers all in one place.
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-4 text-end d-none d-lg-block">
+
+                        <i class="bi bi-briefcase-fill display-1 opacity-50"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics Cards -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Companies Visited
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            18
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Applications
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            7
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Interviews Scheduled
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            3
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Offers Received
+                        </small>
+
+                        <h3 class="fw-bold mt-2 text-success">
+                            1
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- Placement Drives -->
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+
+    <div class="card-header bg-white border-0 p-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <h4 class="fw-bold mb-1">
+                    Company Placement Drives
+                </h4>
+
+                <small class="text-muted">
+                    Browse the latest placement opportunities.
+                </small>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <input type="text"
+                       id="companySearch"
+                       class="form-control rounded-3"
+                       placeholder="Search company or role..." />
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle" id="companyTable">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Package</th>
+                        <th>Drive Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Microsoft</td>
+                        <td>Software Engineer</td>
+                        <td>₹18 LPA</td>
+                        <td>15 Sept 2026</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Open
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-primary btn-sm applyBtn">
+                                Apply
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Google</td>
+                        <td>Associate Developer</td>
+                        <td>₹22 LPA</td>
+                        <td>20 Sept 2026</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Open
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-primary btn-sm applyBtn">
+                                Apply
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Amazon</td>
+                        <td>SDE Intern</td>
+                        <td>₹14 LPA</td>
+                        <td>22 Sept 2026</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Open
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-primary btn-sm applyBtn">
+                                Apply
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Infosys</td>
+                        <td>Systems Engineer</td>
+                        <td>₹6.5 LPA</td>
+                        <td>10 Sept 2026</td>
+
+                        <td>
+
+                            <span class="badge bg-secondary">
+                                Closed
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-secondary btn-sm" disabled>
+                                Closed
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Placement Progress -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-4">
+                    Placement Progress
+                </h5>
+
+                <div class="mb-3 d-flex justify-content-between">
+
+                    <span>Applications Completed</span>
+
+                    <span class="fw-bold">7 / 10</span>
+
+                </div>
+
+                <div class="progress" style="height:12px;">
+
+                    <div class="progress-bar bg-primary" style="width:70%;">
+                        70%
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <small class="text-muted">
+                        Current Placement Status
+                    </small>
+
+                    <h4 class="fw-bold text-success">
+                        1 Offer Received
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-4">
+                    Quick Summary
+                </h5>
+
+                <p class="mb-3">
+                    <strong>Eligible Companies:</strong> 18
+                </p>
+
+                <p class="mb-3">
+                    <strong>Applied:</strong> 7
+                </p>
+
+                <p class="mb-3">
+                    <strong>Interviews:</strong> 3
+                </p>
+
+                <p class="mb-0">
+                    <strong>Highest Package:</strong> ₹22 LPA
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Interview Schedule -->
+
+<div class="card border-0 shadow-sm rounded-4 mt-4">
+
+    <div class="card-header bg-white border-0 p-4">
+
+        <h4 class="fw-bold mb-1">
+            Interview Schedule
+        </h4>
+
+        <small class="text-muted">
+            Upcoming interviews and assessment rounds.
+        </small>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Company</th>
+                        <th>Round</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Mode</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Microsoft</td>
+                        <td>Technical Interview</td>
+                        <td>18 Sept 2026</td>
+                        <td>10:00 AM</td>
+                        <td>Online</td>
+                    </tr>
+
+                    <tr>
+                        <td>Google</td>
+                        <td>Coding Round</td>
+                        <td>22 Sept 2026</td>
+                        <td>2:00 PM</td>
+                        <td>Online</td>
+                    </tr>
+
+                    <tr>
+                        <td>Amazon</td>
+                        <td>HR Interview</td>
+                        <td>25 Sept 2026</td>
+                        <td>11:30 AM</td>
+                        <td>On Campus</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Offer Letter -->
+
+<div class="card border-0 shadow-sm rounded-4 mt-4">
+
+    <div class="card-header bg-white border-0 p-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+                    Offer Letter
+                </h4>
+
+                <small class="text-muted">
+                    Download your latest placement offer.
+                </small>
+
+            </div>
+
+            <div class="mt-3 mt-md-0">
+
+                <button class="btn btn-outline-primary me-2" id="printPlacement">
+                    <i class="bi bi-printer"></i> Print
+                </button>
+
+                <button class="btn btn-primary" id="downloadOffer">
+                    <i class="bi bi-download"></i> Download Offer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+
+                <h5 class="fw-bold mb-2">
+                    Microsoft - Software Engineer
+                </h5>
+
+                <p class="text-muted mb-1">
+                    Package: ₹18 LPA
+                </p>
+
+                <p class="text-muted mb-0">
+                    Offer Date: 28 Sept 2026
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+
+                <span class="badge bg-success fs-6">
+                    Accepted
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+</div>
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080;">
+
+    <div id="placementToast"
+         class="toast text-bg-success border-0">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                Application submitted successfully.
+
+            </div>
+
+            <button class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<partial name="_Chatbot" />
+@section Scripts{
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =====================================
+    // SEARCH COMPANY
+    // =====================================
+
+    const search = document.getElementById("companySearch");
+
+    if (search) {
+
+        search.addEventListener("input", function () {
+
+            const value = this.value.toLowerCase();
+
+            document.querySelectorAll("#companyTable tbody tr").forEach(function (row) {
+
+                if (row.innerText.toLowerCase().includes(value)) {
+                    row.style.display = "";
+                }
+                else {
+                    row.style.display = "none";
+                }
+
+            });
+
+        });
+
+    }
+
+    // =====================================
+    // APPLY BUTTON
+    // =====================================
+
+    document.querySelectorAll(".applyBtn").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            this.innerHTML = "Applied";
+
+            this.classList.remove("btn-primary");
+
+            this.classList.add("btn-success");
+
+            this.disabled = true;
+
+            const toastElement = document.getElementById("placementToast");
+
+            if (toastElement) {
+
+                const toast = new bootstrap.Toast(toastElement);
+
+                toast.show();
+
+            }
+
+        });
+
+    });
+
+    // =====================================
+    // PRINT
+    // =====================================
+
+    const printBtn = document.getElementById("printPlacement");
+
+    if (printBtn) {
+
+        printBtn.addEventListener("click", function () {
+
+            window.print();
+
+        });
+
+    }
+
+    // =====================================
+    // DOWNLOAD OFFER LETTER
+    // =====================================
+
+    const downloadBtn = document.getElementById("downloadOffer");
+
+    if (downloadBtn) {
+
+        downloadBtn.addEventListener("click", function () {
+
+            const html = `
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Offer Letter</title>
+
+<style>
+
+body{
+
+font-family:Arial,Helvetica,sans-serif;
+padding:40px;
+line-height:1.8;
+
+}
+
+h1{
+
+color:#2563eb;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Microsoft</h1>
+
+<h2>Offer Letter</h2>
+
+<p>Dear Sana Ghosh Chowdhury,</p>
+
+<p>
+
+We are pleased to offer you the position of
+
+<strong>Software Engineer</strong>
+
+at Microsoft.
+
+</p>
+
+<p>
+
+Annual Compensation:
+
+<strong>₹18 LPA</strong>
+
+</p>
+
+<p>
+
+Joining Date:
+
+<strong>15 July 2027</strong>
+
+</p>
+
+<p>
+
+Congratulations and welcome to the team.
+
+</p>
+
+</body>
+
+</html>
+`;
+
+            const blob = new Blob([html], { type: "text/html" });
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download = "OfferLetter.html";
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            document.body.removeChild(link);
+
+            URL.revokeObjectURL(url);
+
+            const toastElement = document.getElementById("placementToast");
+
+            if (toastElement) {
+
+                const toast = new bootstrap.Toast(toastElement);
+
+                toast.show();
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+}
+
+}

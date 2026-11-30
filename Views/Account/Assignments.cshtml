@@ -1,0 +1,534 @@
+@{
+    ViewData["Title"] = "Assignments";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb;min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_StudentNavbar" />
+
+        <!-- Hero -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h2 class="fw-bold mb-1">
+                        Assignments
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        View and manage all your assignments.
+                    </p>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+    <button class="btn btn-outline-primary rounded-pill"
+            id="printAssignmentsBtn">
+
+        <i class="bi bi-printer me-2"></i>
+        Print
+
+    </button>
+
+    <button class="btn btn-primary rounded-pill"
+            id="downloadAssignmentsBtn">
+
+        <i class="bi bi-download me-2"></i>
+        Download
+
+    </button>
+
+</div>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            Total
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            8
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            Submitted
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+                            5
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            Pending
+                        </h6>
+
+                        <h2 class="fw-bold text-warning">
+                            2
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            Overdue
+                        </h6>
+
+                        <h2 class="fw-bold text-danger">
+                            1
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+<!-- Assignments Table -->
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+
+    <div class="card-body">
+
+        <div class="row mb-4">
+
+            <div class="col-md-4">
+
+                <input type="text"
+                       class="form-control"
+                       id="assignmentSearch"
+                       placeholder="🔍 Search Assignment">
+
+            </div>
+
+            <div class="col-md-3">
+
+                <select class="form-select"
+                        id="statusFilter">
+
+                    <option value="all">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Overdue">Overdue</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle"
+                   id="assignmentTable">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Subject</th>
+                        <th>Assignment</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr data-status="Pending">
+
+                        <td>Operating Systems</td>
+                        <td>Process Scheduling Report</td>
+                        <td>15 Aug 2026</td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                High
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-sm btn-primary view-btn">
+                                <i class="bi bi-eye"></i>
+                            </button>
+
+                            <button class="btn btn-sm btn-success upload-btn">
+                                <i class="bi bi-upload"></i>
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-status="Submitted">
+
+                        <td>DBMS</td>
+                        <td>Normalization Assignment</td>
+                        <td>10 Aug 2026</td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Medium
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Submitted
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-sm btn-primary view-btn">
+                                <i class="bi bi-eye"></i>
+                            </button>
+
+                            <button class="btn btn-sm btn-success upload-btn">
+                                <i class="bi bi-upload"></i>
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-status="Overdue">
+
+                        <td>Computer Networks</td>
+                        <td>OSI Model Report</td>
+                        <td>05 Aug 2026</td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                High
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Overdue
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-sm btn-primary view-btn">
+                                <i class="bi bi-eye"></i>
+                            </button>
+
+                            <button class="btn btn-sm btn-success upload-btn">
+                                <i class="bi bi-upload"></i>
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-status="Submitted">
+
+                        <td>Cloud Computing</td>
+                        <td>AWS Deployment Exercise</td>
+                        <td>12 Aug 2026</td>
+
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                Low
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Submitted
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-sm btn-primary view-btn">
+                                <i class="bi bi-eye"></i>
+                            </button>
+
+                            <button class="btn btn-sm btn-success upload-btn">
+                                <i class="bi bi-upload"></i>
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+</div>
+<!-- View Assignment Modal -->
+
+<div class="modal fade"
+     id="viewAssignmentModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Assignment Details
+                </h5>
+
+                <button class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <h5 id="assignmentTitle"></h5>
+
+                <p class="text-muted mb-2">
+                    <strong>Subject:</strong>
+                    <span id="assignmentSubject"></span>
+                </p>
+
+                <p>
+                    This is a demo assignment description.
+                    In the database version this content will come dynamically.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Toast -->
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+    <div id="assignmentToast"
+         class="toast align-items-center text-bg-success border-0">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                Assignment uploaded successfully.
+
+            </div>
+
+            <button class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<partial name="_Chatbot" />
+
+@section Scripts
+{
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const search = document.getElementById("assignmentSearch");
+            const filter = document.getElementById("statusFilter");
+
+            function filterAssignments() {
+
+                const keyword = search.value.toLowerCase();
+
+                const rows = document.querySelectorAll("#assignmentTable tbody tr");
+
+                rows.forEach(function (row) {
+
+                    const text = row.innerText.toLowerCase();
+
+                    const status = row.dataset.status;
+
+                    let visible = text.includes(keyword);
+
+                    if (filter.value !== "all") {
+
+                        visible = visible && status === filter.value;
+
+                    }
+
+                    row.style.display = visible ? "" : "none";
+
+                });
+
+            }
+
+            search.addEventListener("keyup", filterAssignments);
+
+            filter.addEventListener("change", filterAssignments);
+
+        });
+        document.querySelectorAll(".view-btn").forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        const row = this.closest("tr");
+
+        document.getElementById("assignmentSubject").innerText =
+            row.cells[0].innerText;
+
+        document.getElementById("assignmentTitle").innerText =
+            row.cells[1].innerText;
+
+        const modal = new bootstrap.Modal(
+            document.getElementById("viewAssignmentModal")
+        );
+
+        modal.show();
+
+    });
+
+});
+document.querySelectorAll(".upload-btn").forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        const toast = new bootstrap.Toast(
+    document.getElementById("assignmentToast")
+);
+
+toast.show();
+
+    });
+
+});
+// Print
+
+document.getElementById("printAssignmentsBtn")
+.addEventListener("click", function () {
+
+    window.print();
+
+});
+
+// Download
+
+document.getElementById("downloadAssignmentsBtn")
+.addEventListener("click", function () {
+
+    let content = `Assignments
+
+-------------------------------------
+
+Operating Systems
+Process Scheduling Report
+
+DBMS
+Normalization Assignment
+
+Computer Networks
+OSI Model Report
+
+Cloud Computing
+AWS Deployment Exercise
+`;
+
+    const blob = new Blob(
+        [content],
+        { type: "text/plain" }
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "Assignments.txt";
+
+    link.click();
+
+});
+
+    </script>
+}

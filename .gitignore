@@ -1,0 +1,21 @@
+# .NET build files
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# macOS
+.DS_Store
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,75 @@
+@model SmartCampusAI.Models.UserLoginModel
+
+@{
+    ViewData["Title"] = "Student Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <div class="card shadow-lg rounded-4 p-4">
+
+                <h2 class="text-center mb-4">
+                    👨‍🎓 Student Login
+                </h2>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <form asp-action="UserLogin" method="post">
+
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="student@college.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Password</label>
+                        <div class="input-group">
+
+    <input asp-for="Password"
+           type="password"
+           class="form-control"
+           id="studentPassword"
+           placeholder="Password" />
+
+    <button class="btn btn-outline-secondary"
+            type="button"
+            onclick="toggleStudentPassword()">
+        👁️
+    </button>
+
+</div>
+
+<span asp-validation-for="Password" class="text-danger"></span>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Login
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

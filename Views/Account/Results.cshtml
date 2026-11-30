@@ -1,0 +1,546 @@
+@{
+    ViewData["Title"] = "Results";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb;min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_StudentNavbar" />
+
+        <!-- Hero -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h2 class="fw-bold mb-1">
+                        Results
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        View your academic performance and semester results.
+                    </p>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+    <button class="btn btn-outline-primary rounded-pill"
+            id="printResultBtn">
+
+        <i class="bi bi-printer me-2"></i>
+        Print
+
+    </button>
+
+    <button class="btn btn-primary rounded-pill"
+            id="downloadResultBtn">
+
+        <i class="bi bi-download me-2"></i>
+        Download
+
+    </button>
+
+</div>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            Subjects
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            6
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            Passed
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+                            6
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            SGPA
+                        </h6>
+
+                        <h2 class="fw-bold text-warning">
+                            9.47
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body">
+
+                        <h6 class="text-muted">
+                            CGPA
+                        </h6>
+
+                        <h2 class="fw-bold text-info">
+                            8.87
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+<!-- Results Table -->
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+
+    <div class="card-body">
+
+        <div class="row mb-4">
+
+            <div class="col-md-4">
+
+                <input type="text"
+                       class="form-control"
+                       id="resultSearch"
+                       placeholder="🔍 Search Subject">
+
+            </div>
+
+            <div class="col-md-3">
+
+                <select class="form-select"
+                        id="semesterFilter">
+
+                    <option value="all">All Semesters</option>
+                    <option value="7">Semester 7</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle"
+                   id="resultsTable">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Code</th>
+                        <th>Subject</th>
+                        <th>Credits</th>
+                        <th>Internal</th>
+                        <th>External</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr data-semester="5">
+
+                        <td>CSE301</td>
+                        <td>Operating Systems</td>
+                        <td>4</td>
+                        <td>28</td>
+                        <td>60</td>
+                        <td>88</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                A+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pass
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-semester="5">
+
+                        <td>CSE302</td>
+                        <td>DBMS</td>
+                        <td>4</td>
+                        <td>25</td>
+                        <td>55</td>
+                        <td>80</td>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+                                A
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pass
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-semester="5">
+
+                        <td>CSE303</td>
+                        <td>Computer Networks</td>
+                        <td>3</td>
+                        <td>22</td>
+                        <td>50</td>
+                        <td>72</td>
+
+                        <td>
+
+                            <span class="badge bg-info text-dark">
+                                B+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pass
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-semester="5">
+
+                        <td>CSE304</td>
+                        <td>Software Engineering</td>
+                        <td>3</td>
+                        <td>29</td>
+                        <td>62</td>
+                        <td>91</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                A+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pass
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-semester="5">
+
+                        <td>CSE305</td>
+                        <td>Cloud Computing</td>
+                        <td>4</td>
+                        <td>27</td>
+                        <td>58</td>
+                        <td>85</td>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+                                A
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pass
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Performance Analytics -->
+
+<div class="row g-4 mb-4">
+
+    <!-- Highest Score -->
+
+    <div class="col-lg-3">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center mb-3">
+
+                    <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+
+                        <i class="bi bi-trophy-fill text-success fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6 class="mb-0">Top Performer</h6>
+
+                        <small class="text-muted">Highest Marks</small>
+
+                    </div>
+
+                </div>
+
+                <h5 class="fw-bold">
+                    Software Engineering
+                </h5>
+
+                <p class="text-success fw-semibold mb-0">
+                    91 / 100
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Lowest -->
+
+    <div class="col-lg-3">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center mb-3">
+
+                    <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+
+                        <i class="bi bi-graph-down-arrow text-warning fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6 class="mb-0">Needs Improvement</h6>
+
+                        <small class="text-muted">Lowest Marks</small>
+
+                    </div>
+
+                </div>
+
+                <h5 class="fw-bold">
+                    Computer Networks
+                </h5>
+
+                <p class="text-warning fw-semibold mb-0">
+                    72 / 100
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Credits -->
+
+    <div class="col-lg-3">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center mb-3">
+
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+
+                        <i class="bi bi-book-fill text-primary fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6 class="mb-0">Credits Earned</h6>
+
+                        <small class="text-muted">Current Semester</small>
+
+                    </div>
+
+                </div>
+
+                <h3 class="fw-bold text-primary">
+                    22
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Pass -->
+
+    <div class="col-lg-3">
+
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center mb-3">
+
+                    <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+
+                        <i class="bi bi-patch-check-fill text-info fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h6 class="mb-0">Pass Percentage</h6>
+
+                        <small class="text-muted">Semester Result</small>
+
+                    </div>
+
+                </div>
+
+                <h3 class="fw-bold text-info">
+                    100%
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+    </div>
+
+</div>
+@section Scripts
+{
+    <script>
+
+        // Print Result
+
+document.getElementById("printResultBtn").addEventListener("click", function () {
+
+    window.print();
+
+});
+
+// Download Marksheet
+
+document.getElementById("downloadResultBtn").addEventListener("click", function () {
+
+    const fileContent = `
+Student Result
+
+Name : Demo Student
+Semester : 5
+
+------------------------------------
+
+Operating Systems : 88 (A+)
+DBMS : 80 (A)
+Computer Networks : 72 (B+)
+Software Engineering : 91 (A+)
+Cloud Computing : 85 (A)
+
+SGPA : 9.47
+CGPA : 8.87
+`;
+
+    const blob = new Blob([fileContent], { type: "text/plain" });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "Marksheet.txt";
+
+    link.click();
+
+});
+
+    </script>
+}
+
+<partial name="_Chatbot" />

@@ -1,0 +1,378 @@
+@{
+    ViewData["Title"] = "Manage Users";
+    ViewData["ChatScope"] = "admin";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_AdminNavbar" />
+
+        <!-- Page Header -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+                    Manage Users
+                </h2>
+
+                <p class="text-muted mb-0">
+                    View and manage all registered users.
+                </p>
+
+            </div>
+
+            <button class="btn btn-primary rounded-3"
+        data-bs-toggle="modal"
+        data-bs-target="#addUserModal">
+
+    <i class="bi bi-plus-lg"></i>
+
+    Add User
+
+</button>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+
+                        <i class="bi bi-search"></i>
+
+                    </span>
+
+                    <input
+    type="text"
+    id="searchUser"
+    class="form-control"
+    placeholder="Search users..." />
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Users Table -->
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="table-responsive">
+
+                <table class="table align-middle mb-0" class="table table-hover" id="userTable">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Name</th>
+
+                            <th>Email</th>
+
+                            <th>Role</th>
+
+                            <th>Status</th>
+
+                            <th class="text-center">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="userTableBody">
+
+                        <tr>
+
+                            <td>Sana Ghosh</td>
+
+                            <td>student@college.com</td>
+
+                            <td>
+
+                                <span class="badge bg-primary">
+
+                                    Student
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                            </td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary me-2" onclick="editUser(this)">
+
+                                    <i class="bi bi-pencil"></i>
+
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(this)">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Administrator</td>
+
+                            <td>admin@college.com</td>
+
+                            <td>
+
+                                <span class="badge bg-dark">
+
+                                    Admin
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                            </td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary me-2" onclick="editUser(this)">
+
+                                    <i class="bi bi-pencil"></i>
+
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(this)">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Add User Modal -->
+
+<div class="modal fade"
+     id="addUserModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Add New User
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label>Name</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="userName">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="userEmail">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Role</label>
+
+                    <select
+                        class="form-select"
+                        id="userRole">
+
+                        <option>Student</option>
+                        <option>Admin</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Status</label>
+
+                    <select
+                        class="form-select"
+                        id="userStatus">
+
+                        <option>Active</option>
+                        <option>Inactive</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary"
+                        onclick="addUser()">
+
+                    Save User
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentRow = null;
+
+function addUser() {
+    const name=document.getElementById("userName").value;
+    const email=document.getElementById("userEmail").value;
+    const role=document.getElementById("userRole").value;
+    const status=document.getElementById("userStatus").value;
+    if(name===""||email===""){alert("Please fill all fields.");return;}
+    const badgeRole=role==="Admin"?"bg-dark":"bg-primary";
+    const badgeStatus=status==="Active"?"bg-success":"bg-secondary";
+    if(currentRow){
+        currentRow.cells[0].innerHTML=name;
+        currentRow.cells[1].innerHTML=email;
+        currentRow.cells[2].innerHTML=`<span class="badge ${badgeRole}">${role}</span>`;
+        currentRow.cells[3].innerHTML=`<span class="badge ${badgeStatus}">${status}</span>`;
+        currentRow=null;
+    }else{
+        const row=`<tr>
+<td>${name}</td>
+<td>${email}</td>
+<td><span class="badge ${badgeRole}">${role}</span></td>
+<td><span class="badge ${badgeStatus}">${status}</span></td>
+<td class="text-center">
+<button class="btn btn-sm btn-outline-primary me-2" onclick="editUser(this)"><i class="bi bi-pencil"></i></button>
+<button class="btn btn-sm btn-outline-danger" onclick="deleteUser(this)"><i class="bi bi-trash"></i></button>
+</td></tr>`;
+document.getElementById("userTableBody").insertAdjacentHTML("beforeend",row);
+    }
+    bootstrap.Modal.getInstance(document.getElementById("addUserModal")).hide();
+    document.getElementById("userName").value="";
+    document.getElementById("userEmail").value="";
+    document.getElementById("userRole").value="Student";
+    document.getElementById("userStatus").value="Active";
+}
+function deleteUser(button){if(confirm("Are you sure you want to delete this user?"))button.closest("tr").remove();}
+function editUser(button){
+currentRow=button.closest("tr");
+document.getElementById("userName").value=currentRow.cells[0].innerText;
+document.getElementById("userEmail").value=currentRow.cells[1].innerText;
+document.getElementById("userRole").value=currentRow.cells[2].innerText.trim();
+document.getElementById("userStatus").value=currentRow.cells[3].innerText.trim();
+new bootstrap.Modal(document.getElementById("addUserModal")).show();
+}
+// ================================
+// Real-time Search
+// ================================
+
+const searchBox = document.getElementById("searchUser");
+
+searchBox.addEventListener("keyup", function () {
+
+    const searchText = this.value.toLowerCase();
+
+    const rows = document.querySelectorAll("#userTable tbody tr");
+
+    rows.forEach(row => {
+
+        const name = row.cells[0].innerText.toLowerCase();
+        const email = row.cells[1].innerText.toLowerCase();
+        const role = row.cells[2].innerText.toLowerCase();
+
+        if (
+            name.includes(searchText) ||
+            email.includes(searchText) ||
+            role.includes(searchText)
+        ) {
+            row.style.display = "";
+        }
+        else {
+            row.style.display = "none";
+        }
+
+    });
+
+});
+
+</script>
+
+<partial name="_Chatbot" />

@@ -1,0 +1,141 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+
+            <h1 class="fw-bold text-primary">
+                🎓 SmartCampusAI
+            </h1>
+
+            <p class="text-muted">
+                AI Powered Smart Campus Portal
+            </p>
+            @if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mt-3">
+        @ViewBag.Error
+    </div>
+}
+
+        </div>
+
+        <ul class="nav nav-pills nav-justified mb-4" id="loginTabs">
+
+            <li class="nav-item">
+                <button class="nav-link active"
+                        id="studentTab"
+                        onclick="showStudent()">
+                    👨‍🎓 Student
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link"
+                        id="adminTab"
+                        onclick="showAdmin()">
+                    👨‍💼 Admin
+                </button>
+            </li>
+
+        </ul>
+
+        <!-- Student Login -->
+
+        <form id="studentForm"
+              method="post"
+              asp-action="StudentLogin">
+
+            <div class="mb-3">
+
+                <input
+                    class="form-control"
+                    type="email"
+                    name="Email"
+                    placeholder="Student Email" />
+
+            </div>
+
+            <div class="input-group mb-4">
+
+                <input
+                    id="studentPassword"
+                    class="form-control"
+                    type="password"
+                    name="Password"
+                    placeholder="Password" />
+
+                <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    onclick="toggleStudentPassword()">
+
+                    👁️
+
+                </button>
+
+            </div>
+
+            <button class="btn btn-primary w-100">
+
+                Student Login
+
+            </button>
+
+        </form>
+
+        <!-- Admin Login -->
+
+        <form id="adminForm"
+              method="post"
+              asp-action="AdminLogin"
+              style="display:none;">
+
+            <div class="mb-3">
+
+                <input
+                    class="form-control"
+                    type="text"
+                    name="Username"
+                    placeholder="Admin Username" />
+
+            </div>
+
+            <div class="input-group mb-4">
+
+                <input
+                    id="adminPassword"
+                    class="form-control"
+                    type="password"
+                    name="Password"
+                    placeholder="Password" />
+
+                <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    onclick="toggleAdminPassword()">
+
+                    👁️
+
+                </button>
+
+            </div>
+
+            <button class="btn btn-dark w-100">
+
+                Admin Login
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<footer class="login-footer">
+    © @DateTime.Now.Year SmartCampusAI. All Rights Reserved.
+</footer>

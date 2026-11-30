@@ -1,0 +1,158 @@
+.login-page{
+    background:
+        radial-gradient(circle at 15% 15%, rgba(125, 162, 255, .34), transparent 34%),
+        linear-gradient(135deg,#2563eb,#1e40af);
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    min-height:100vh;
+}
+
+.login-page{
+
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px;
+
+}
+
+.login-card{
+
+    width:430px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+    animation:fadeIn .6s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.login-card h1{
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.form-control{
+
+    height:52px;
+
+    border-radius:12px;
+
+}
+
+.input-group .btn{
+
+    border-radius:0 12px 12px 0;
+
+}
+
+.nav-pills .nav-link{
+
+    border-radius:12px;
+
+    font-weight:600;
+
+}
+
+.nav-pills .nav-link.active{
+
+    background:#2563eb;
+
+}
+
+.btn-primary,
+.btn-dark{
+
+    height:50px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+}
+
+.text-muted{
+
+    margin-bottom:0;
+
+}
+.footer{
+    background:#ffffff;
+    margin-top:40px;
+    padding:40px 0;
+    border-top:1px solid #e5e7eb;
+}
+
+.footer h5,
+.footer h6{
+    color:#1e3a8a;
+    font-weight:600;
+}
+
+.footer a{
+    color:#555;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    color:#2563eb;
+}
+
+.footer p{
+    color:#666;
+}
+/* ===========================
+   Login Footer
+=========================== */
+
+.login-page{min-height:calc(100vh - 42px);}
+
+.login-footer{
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    color:#ffffff;
+    font-size:13px;
+    border-top:1px solid rgba(255,255,255,.2);
+}

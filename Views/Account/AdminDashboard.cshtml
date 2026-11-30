@@ -1,0 +1,722 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    ViewData["ChatScope"] = "admin";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <!-- Navbar -->
+        <partial name="_AdminNavbar" />
+
+        <!-- Welcome Banner -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-5">
+
+                <h2 class="fw-bold text-dark">
+                    Welcome Admin 👋
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Manage users, courses, FAQs, analytics and chatbot settings from one place.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow rounded-4 text-white h-100"
+                     style="background:#2563eb;">
+
+                    <div class="card-body">
+
+                        <h6>Total Users</h6>
+
+                        <h2 class="fw-bold">
+                            150
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow rounded-4 text-white h-100"
+                     style="background:#2563eb;">
+
+                    <div class="card-body">
+
+                        <h6>Total Courses</h6>
+
+                        <h2 class="fw-bold">
+                            28
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow rounded-4 text-white h-100"
+                     style="background:#2563eb;">
+
+                    <div class="card-body">
+
+                        <h6>Total FAQs</h6>
+
+                        <h2 class="fw-bold">
+                            45
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow rounded-4 text-white h-100"
+                     style="background:#2563eb;">
+
+                    <div class="card-body">
+
+                        <h6>Total Chats</h6>
+
+                        <h2 class="fw-bold">
+                            620
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+        <h3 class="fw-bold mb-4">
+
+            Quick Actions
+
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <!-- Users -->
+
+            <div class="col-md-3">
+
+                <a asp-controller="Account"
+                   asp-action="ManageUsers"
+                   class="text-decoration-none">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        <div class="card-body text-center py-4">
+
+                            <i class="bi bi-people-fill display-4 text-primary"></i>
+
+                            <h5 class="mt-3 text-dark">
+
+                                Manage Users
+
+                            </h5>
+
+                            <p class="text-muted">
+
+                                Create, edit and delete users.
+
+                            </p>
+
+                            <span class="btn btn-outline-primary btn-sm">
+
+                                Open →
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Courses -->
+
+            <div class="col-md-3">
+
+                <a asp-controller="Account"
+                   asp-action="ManageCourses"
+                   class="text-decoration-none">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        <div class="card-body text-center py-4">
+
+                            <i class="bi bi-book-fill display-4 text-primary"></i>
+
+                            <h5 class="mt-3 text-dark">
+
+                                Manage Courses
+
+                            </h5>
+
+                            <p class="text-muted">
+
+                                Add or edit courses.
+
+                            </p>
+
+                            <span class="btn btn-outline-primary btn-sm">
+
+                                Open →
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- FAQs -->
+
+            <div class="col-md-3">
+
+                <a asp-controller="Account"
+                   asp-action="ManageFAQs"
+                   class="text-decoration-none">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        <div class="card-body text-center py-4">
+
+                            <i class="bi bi-patch-question-fill display-4 text-primary"></i>
+
+                            <h5 class="mt-3 text-dark">
+
+                                Manage FAQs
+
+                            </h5>
+
+                            <p class="text-muted">
+
+                                Update chatbot FAQs.
+
+                            </p>
+
+                            <span class="btn btn-outline-primary btn-sm">
+
+                                Open →
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Analytics -->
+
+            <div class="col-md-3">
+
+                <a asp-controller="Account"
+                   asp-action="Analytics"
+                   class="text-decoration-none">
+
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                        <div class="card-body text-center py-4">
+
+                            <i class="bi bi-bar-chart-fill display-4 text-primary"></i>
+
+                            <h5 class="mt-3 text-dark">
+
+                                Analytics
+
+                            </h5>
+
+                            <p class="text-muted">
+
+                                View reports and statistics.
+
+                            </p>
+
+                            <span class="btn btn-outline-primary btn-sm">
+
+                                Open →
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+                <!-- Recent Activity -->
+
+        <h3 class="fw-bold mb-4">
+
+            Recent Activity
+
+        </h3>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-5">
+
+            <div class="card-body">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Activity</th>
+                            <th>User</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>New Student Registered</td>
+                            <td>Rahul Sharma</td>
+                            <td>
+                                <span class="badge bg-success">
+                                    Completed
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Course Updated</td>
+                            <td>Administrator</td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    Updated
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>FAQ Modified</td>
+                            <td>Administrator</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    Pending Review
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- System Status -->
+
+        <h3 class="fw-bold mb-4">
+
+            System Status
+
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-server display-4 text-primary"></i>
+
+                        <h5 class="mt-3">
+
+                            Server
+
+                        </h5>
+
+                        <span class="badge bg-success">
+
+                            Online
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-robot display-4 text-primary"></i>
+
+                        <h5 class="mt-3">
+
+                            AI Chatbot
+
+                        </h5>
+
+                        <span class="badge bg-warning text-dark">
+
+                            Demo Mode
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-database-fill display-4 text-primary"></i>
+
+                        <h5 class="mt-3">
+
+                            Database
+
+                        </h5>
+
+                        <span class="badge bg-secondary">
+
+                            Not Connected
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard Overview -->
+
+        <h3 class="fw-bold mb-4">
+
+            Dashboard Overview
+
+        </h3>
+
+        <div class="row g-4 mb-5">
+
+            <!-- Date -->
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">
+
+                            <i class="bi bi-calendar-event text-primary me-2"></i>
+
+                            Today
+
+                        </h5>
+
+                        <h4 id="currentDate"></h4>
+
+                        <p
+                            id="currentTime"
+                            class="text-muted mb-0">
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Notifications -->
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">
+
+                            <i class="bi bi-bell text-warning me-2"></i>
+
+                            Notifications
+
+                        </h5>
+
+                        <ul class="list-group list-group-flush">
+
+                            <li class="list-group-item">
+
+                                3 new student registrations
+
+                            </li>
+
+                            <li class="list-group-item">
+
+                                Course approval pending
+
+                            </li>
+
+                            <li class="list-group-item">
+
+                                FAQ updated successfully
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Health -->
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">
+
+                            <i class="bi bi-cpu text-success me-2"></i>
+
+                            System Health
+
+                        </h5>
+
+                        <p>
+
+                            CPU Usage
+
+                            <span class="float-end">
+
+                                24%
+
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            Memory Usage
+
+                            <span class="float-end">
+
+                                61%
+
+                            </span>
+
+                        </p>
+
+                        <p class="mb-0">
+
+                            Uptime
+
+                            <span class="float-end">
+
+                                99.9%
+
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Recently Added Users -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">
+
+                            Recently Added Users
+
+                        </h5>
+
+                        <table class="table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Name</th>
+
+                                    <th>Role</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>Sana Ghosh</td>
+
+                                    <td>Student</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Rahul Sharma</td>
+
+                                    <td>Student</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Administrator</td>
+
+                                    <td>Admin</td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Tasks -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">
+
+                            Upcoming Tasks
+
+                        </h5>
+
+                        <ul class="list-group list-group-flush">
+
+                            <li class="list-group-item">
+                                Review new course requests
+                            </li>
+
+                            <li class="list-group-item">
+                                Verify registrations
+                            </li>
+
+                            <li class="list-group-item">
+                                Update chatbot FAQs
+                            </li>
+
+                            <li class="list-group-item">
+                                Generate monthly report
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+            </div>
+
+</div>
+
+<script>
+
+function updateDateTime() {
+
+    const now = new Date();
+
+    const dateOptions = {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    };
+
+    document.getElementById("currentDate").innerText =
+        now.toLocaleDateString("en-IN", dateOptions);
+
+    document.getElementById("currentTime").innerText =
+        now.toLocaleTimeString();
+
+}
+
+updateDateTime();
+
+setInterval(updateDateTime, 1000);
+
+</script>
+
+<partial name="_Chatbot" />

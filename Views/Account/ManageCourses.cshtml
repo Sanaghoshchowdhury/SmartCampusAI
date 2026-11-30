@@ -1,0 +1,422 @@
+@{
+    ViewData["Title"] = "Manage Courses";
+    ViewData["ChatScope"] = "admin";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_AdminNavbar" />
+
+        <!-- Page Header -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+                    Manage Courses
+                </h2>
+
+                <p class="text-muted mb-0">
+                    View and manage all courses offered by the institution.
+                </p>
+
+            </div>
+
+            <button class="btn btn-primary rounded-3"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addCourseModal">
+
+                <i class="bi bi-plus-lg"></i>
+
+                Add Course
+
+            </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+
+                        <i class="bi bi-search"></i>
+
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchCourse"
+                        class="form-control"
+                        placeholder="Search courses..." />
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Courses Table -->
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0" id="courseTable">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Course Code</th>
+
+                            <th>Course Name</th>
+
+                            <th>Department</th>
+
+                            <th>Credits</th>
+
+                            <th class="text-center">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="courseTableBody">
+
+                        <tr>
+
+                            <td>CSE101</td>
+
+                            <td>Programming Fundamentals</td>
+
+                            <td>Computer Science</td>
+
+                            <td>4</td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary me-2"
+        onclick="editCourse(this)">
+
+    <i class="bi bi-pencil"></i>
+
+</button>
+
+<button class="btn btn-sm btn-outline-danger"
+        onclick="deleteCourse(this)">
+
+    <i class="bi bi-trash"></i>
+
+</button>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>CSE202</td>
+
+                            <td>Data Structures</td>
+
+                            <td>Computer Science</td>
+
+                            <td>4</td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary me-2"
+        onclick="editCourse(this)">
+    <i class="bi bi-pencil"></i>
+</button>
+
+<button class="btn btn-sm btn-outline-danger"
+        onclick="deleteCourse(this)">
+    <i class="bi bi-trash"></i>
+</button>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>MTH101</td>
+
+                            <td>Engineering Mathematics</td>
+
+                            <td>Mathematics</td>
+
+                            <td>3</td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary me-2"
+        onclick="editCourse(this)">
+
+    <i class="bi bi-pencil"></i>
+
+</button>
+
+<button class="btn btn-sm btn-outline-danger"
+        onclick="deleteCourse(this)">
+
+    <i class="bi bi-trash"></i>
+
+</button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Add Course Modal -->
+
+<div class="modal fade"
+     id="addCourseModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Add New Course
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label>Course Code</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="courseCode">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Course Name</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="courseName">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Department</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="courseDepartment">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Credits</label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="courseCredits">
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary"
+        onclick="addCourse()">
+    Save Course
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+let currentRow = null;
+
+// ===========================
+// Add / Update Course
+// ===========================
+
+function addCourse() {
+
+    const code = document.getElementById("courseCode").value.trim();
+    const name = document.getElementById("courseName").value.trim();
+    const department = document.getElementById("courseDepartment").value.trim();
+    const credits = document.getElementById("courseCredits").value.trim();
+
+    if (code === "" || name === "" || department === "" || credits === "") {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    if (currentRow) {
+
+        currentRow.cells[0].innerText = code;
+        currentRow.cells[1].innerText = name;
+        currentRow.cells[2].innerText = department;
+        currentRow.cells[3].innerText = credits;
+
+        currentRow = null;
+
+    }
+    else {
+
+        const row = `
+<tr>
+
+<td>${code}</td>
+
+<td>${name}</td>
+
+<td>${department}</td>
+
+<td>${credits}</td>
+
+<td class="text-center">
+
+<button class="btn btn-sm btn-outline-primary me-2"
+onclick="editCourse(this)">
+<i class="bi bi-pencil"></i>
+</button>
+
+<button class="btn btn-sm btn-outline-danger"
+onclick="deleteCourse(this)">
+<i class="bi bi-trash"></i>
+</button>
+
+</td>
+
+</tr>
+`;
+
+        document
+            .getElementById("courseTableBody")
+            .insertAdjacentHTML("beforeend", row);
+
+    }
+
+    const modalElement = document.getElementById("addCourseModal");
+
+let modal = bootstrap.Modal.getInstance(modalElement);
+
+if (!modal) {
+    modal = new bootstrap.Modal(modalElement);
+}
+
+modal.hide();
+
+    clearForm();
+
+}
+
+// ===========================
+// Edit
+// ===========================
+
+function editCourse(button) {
+
+    currentRow = button.closest("tr");
+
+    document.getElementById("courseCode").value =
+        currentRow.cells[0].innerText;
+
+    document.getElementById("courseName").value =
+        currentRow.cells[1].innerText;
+
+    document.getElementById("courseDepartment").value =
+        currentRow.cells[2].innerText;
+
+    document.getElementById("courseCredits").value =
+        currentRow.cells[3].innerText;
+
+    new bootstrap.Modal(
+        document.getElementById("addCourseModal")
+    ).show();
+
+}
+
+// ===========================
+// Delete
+// ===========================
+
+function deleteCourse(button) {
+
+    if (confirm("Are you sure you want to delete this course?")) {
+
+        button.closest("tr").remove();
+
+    }
+
+}
+
+// ===========================
+// Clear Form
+// ===========================
+
+function clearForm() {
+
+    document.getElementById("courseCode").value = "";
+    document.getElementById("courseName").value = "";
+    document.getElementById("courseDepartment").value = "";
+    document.getElementById("courseCredits").value = "";
+
+}
+</script>
+
+<partial name="_Chatbot" />

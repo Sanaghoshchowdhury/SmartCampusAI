@@ -1,0 +1,323 @@
+@{
+    ViewData["Title"] = "Manage FAQs";
+    ViewData["ChatScope"] = "admin";
+}
+
+<div class="container-fluid py-4" style="background:#f5f7fb; min-height:100vh;">
+
+    <div class="container">
+
+        <partial name="_AdminNavbar" />
+
+        <!-- Header -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+                    Manage FAQs
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Create and manage chatbot frequently asked questions.
+                </p>
+
+            </div>
+
+            <button class="btn btn-primary rounded-3"
+                    data-bs-toggle="modal"
+                    data-bs-target="#faqModal">
+
+                <i class="bi bi-plus-lg"></i>
+
+                Add FAQ
+
+            </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input type="text"
+                           id="searchFaq"
+                           class="form-control"
+                           placeholder="Search FAQs..." />
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Table -->
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0" id="faqTable">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th style="width:35%">Question</th>
+
+                            <th>Answer</th>
+
+                            <th width="150" class="text-center">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="faqTableBody">
+
+                        <tr>
+
+                            <td>How do I reset my password?</td>
+
+                            <td>Click Forgot Password on the login page.</td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary me-2"
+                                        onclick="editFaq(this)">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger"
+                                        onclick="deleteFaq(this)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>How do I view attendance?</td>
+
+                            <td>Open Student Dashboard → Attendance.</td>
+
+                            <td class="text-center">
+
+                                <button class="btn btn-sm btn-outline-primary me-2"
+                                        onclick="editFaq(this)">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-danger"
+                                        onclick="deleteFaq(this)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal fade" id="faqModal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Add FAQ
+                </h5>
+
+                <button class="btn-close"
+                        data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label>Question</label>
+
+                    <input type="text"
+                           id="faqQuestion"
+                           class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Answer</label>
+
+                    <textarea id="faqAnswer"
+                              rows="4"
+                              class="form-control"></textarea>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary"
+                        onclick="saveFaq()">
+
+                    Save FAQ
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentFaq = null;
+
+function saveFaq(){
+
+    const question=document.getElementById("faqQuestion").value.trim();
+    const answer=document.getElementById("faqAnswer").value.trim();
+
+    if(question==="" || answer===""){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    if(currentFaq){
+
+        currentFaq.cells[0].innerText=question;
+        currentFaq.cells[1].innerText=answer;
+
+        currentFaq=null;
+
+    }else{
+
+        const row=`
+<tr>
+
+<td>${question}</td>
+
+<td>${answer}</td>
+
+<td class="text-center">
+
+<button class="btn btn-sm btn-outline-primary me-2"
+onclick="editFaq(this)">
+<i class="bi bi-pencil"></i>
+</button>
+
+<button class="btn btn-sm btn-outline-danger"
+onclick="deleteFaq(this)">
+<i class="bi bi-trash"></i>
+</button>
+
+</td>
+
+</tr>`;
+
+document.getElementById("faqTableBody")
+.insertAdjacentHTML("beforeend",row);
+
+    }
+
+    clearFaq();
+
+    const modal=document.getElementById("faqModal");
+
+    bootstrap.Modal.getOrCreateInstance(modal).hide();
+
+}
+
+function editFaq(button){
+
+    currentFaq=button.closest("tr");
+
+    document.getElementById("faqQuestion").value=currentFaq.cells[0].innerText;
+
+    document.getElementById("faqAnswer").value=currentFaq.cells[1].innerText;
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById("faqModal")).show();
+
+}
+
+function deleteFaq(button){
+
+    if(confirm("Delete this FAQ?")){
+
+        button.closest("tr").remove();
+
+    }
+
+}
+
+function clearFaq(){
+
+    document.getElementById("faqQuestion").value="";
+
+    document.getElementById("faqAnswer").value="";
+
+}
+
+document.getElementById("searchFaq").addEventListener("keyup",function(){
+
+    const search=this.value.toLowerCase();
+
+    document.querySelectorAll("#faqTable tbody tr").forEach(row=>{
+
+        const question=row.cells[0].innerText.toLowerCase();
+
+        const answer=row.cells[1].innerText.toLowerCase();
+
+        row.style.display=
+            question.includes(search) ||
+            answer.includes(search)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+</script>
+
+<partial name="_Chatbot" />
